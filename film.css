@@ -64,7 +64,8 @@ body.in-film { overflow:visible; background:#f4f7f8 }
   align-items:center;
   justify-content:center;
 }
-.film-logo { gap:8px; font-size:clamp(30px,2.6vw,47px); font-weight:830; letter-spacing:-.075em; line-height:1 }
+.film-logo { gap:8px; font-size:clamp(16px,1.7vw,24px); font-weight:830; letter-spacing:-.06em; line-height:1 }
+.film-logo span { font-size:1em; letter-spacing:-.06em; white-space:nowrap }
 .film-logo svg, .brand svg { color:var(--accent,#8e1c37); width:1.05em; height:1.05em; transition:transform .46s var(--ease) }
 :is(.film-logo,.brand):hover svg { transform:rotate(-13deg) scale(1.12) }
 .film-logo .brand-dot { color:var(--accent) }

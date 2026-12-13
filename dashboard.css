@@ -526,6 +526,7 @@ main[data-page="overview"] .end-note { margin-top: 35px; }
 .sidebar { background:#e7eef3 }
 .sidebar .brand { font-size:32px; color:#141618; gap:7px }
 .sidebar .brand>span { font:830 31px/1 var(--font); letter-spacing:-.075em }
+@media (max-width:700px) { .sidebar .brand>span { font-size:22px } }
 .brand-dot { color:#8e1c37 }
 .nav-item { color:#5c5e5f; font-size:14px; transition:background .3s,color .3s,transform .3s var(--ease) }
 .nav-item:hover { transform:translateX(3px); color:#8e1c3a }

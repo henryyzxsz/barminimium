@@ -170,7 +170,7 @@ function render(chartDelay=0) {
   }
   animateBudgetVisuals(previousProgress);
   clearHistory=mountHistory({state,selectedMonth,summary:s,summaryCard,categoryCard,stopAnimation:()=>cancelAnimationFrame(budgetAnimationFrame)});
-  document.title=`${names[currentPage]} · Svar`;
+  document.title=`${names[currentPage]} · barminimium`;
   document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 }
 let budgetAnimationFrame = 0;
@@ -264,7 +264,7 @@ function researchModal() {
     ['Quiet feedback','Financial Conduct Authority (2024)','An experiment with over 9,000 consumers found that digital engagement features could affect trading and risk-taking. Here: brief feedback, without flashing balances, leaderboards, or prize draws.','https://www.fca.org.uk/publications/fca-research/research-note-digital-engagement-practices-trading-apps-experiment'],
     ['Deliberate actions','Grant, Hobson & Sinha (2024 issue)','Color and swiping jointly influenced investment decisions. Here: amounts in words and numbers, with explicit buttons to save each change. No action depends on color or a swipe alone.','https://doi.org/10.1287/mnsc.2023.00379']
   ];
-  showModal(`${modalHeader('THOUGHTFUL BY DESIGN','A calmer way to check in.')}<p class="research-intro">Svar borrows Polymarket’s scannable cards and quick interaction feedback, adapting them for everyday budgeting. Each choice below is inspired by research; these studies did not test this app.</p><ol class="research-list">${studies.map(([title,author,copy,url])=>`<li><h3>${title} <span>· ${author}</span></h3><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer">Read the research ↗</a></li>`).join('')}</ol><p class="research-limit">These studies do not establish that Polymarket’s interface causes addiction, that budgeting percentages create habits, or that this demo reduces financial anxiety. They do not establish effects specific to Gen Z or Gen Alpha. Motion timings and check-in flows are design inferences.</p><div class="modal-footer"><a class="text-link" href="https://polymarket.com" target="_blank" rel="noopener noreferrer">Interface reference: Polymarket ↗</a><button class="button primary" data-action="close-modal">Back to my space</button></div>`,'research-dialog');
+  showModal(`${modalHeader('THOUGHTFUL BY DESIGN','A calmer way to check in.')}<p class="research-intro">barminimium borrows Polymarket’s scannable cards and quick interaction feedback, adapting them for everyday budgeting. Each choice below is inspired by research; these studies did not test this app.</p><ol class="research-list">${studies.map(([title,author,copy,url])=>`<li><h3>${title} <span>· ${author}</span></h3><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer">Read the research ↗</a></li>`).join('')}</ol><p class="research-limit">These studies do not establish that Polymarket’s interface causes addiction, that budgeting percentages create habits, or that this demo reduces financial anxiety. They do not establish effects specific to Gen Z or Gen Alpha. Motion timings and check-in flows are design inferences.</p><div class="modal-footer"><a class="text-link" href="https://polymarket.com" target="_blank" rel="noopener noreferrer">Interface reference: Polymarket ↗</a><button class="button primary" data-action="close-modal">Back to my space</button></div>`,'research-dialog');
 }
 function helpModal() {
   showModal(`${modalHeader('WELCOME TO MEEPLE','Your money, your pace.','A small working demo of a friendlier budgeting app.')}<div class="about-copy"><p>Meet Jamie’s sample October 2026 budget. Explore it, change it, and make it feel like your own.</p><ul class="about-features"><li>${icon('check')}Log expenses and see your plan update.</li><li>${icon('check')}Adjust a category’s monthly limit.</li><li>${icon('check')}Create goals and record contributions.</li><li>${icon('check')}Take a short, pressure-free check-in.</li></ul><div class="about-footer">Sample data is dated October 24, 2026. The demo assumes $5,200 of income each month. Changes stay in this browser; no bank is connected and no money moves. You can restore the sample in Preferences.</div></div><div class="modal-footer"><button class="button text-button" data-action="research">Behind the design</button><button class="button primary" data-action="close-modal">Make yourself at home ${icon('arrow')}</button></div>`);
@@ -433,7 +433,7 @@ function routePage(initial=false) {
     cancelAnimationFrame(budgetAnimationFrame);
     $('#main').replaceChildren();
     document.body.classList.add('in-film');
-    document.title='Svar — Your money, in focus.';
+    document.title='barminimium — Your money, in focus.';
     film.hidden=false;
     film.inert=false;
     film.getAnimations().forEach(a=>a.cancel());

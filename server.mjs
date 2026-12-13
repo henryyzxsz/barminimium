@@ -14,4 +14,4 @@ const server = http.createServer(async (req,res) => {
     res.end(await readFile(file));
   } catch { res.writeHead(404); res.end('Not found'); }
 });
-server.listen(port, '127.0.0.1', () => console.log(`Svar is ready at http://localhost:${port}`));
+server.listen(port, '127.0.0.1', () => console.log(`barminimium is ready at http://localhost:${port}`));

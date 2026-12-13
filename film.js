@@ -36,7 +36,7 @@ function markup() {
   return `
     <div class="film-pin">
     <header class="film-header">
-      <a class="film-logo" href="./" aria-label="Svar, back to top">${document.querySelector('.brand').innerHTML}</a>
+      <a class="film-logo" href="./" aria-label="barminimium, back to top">${document.querySelector('.brand').innerHTML}</a>
       <div class="film-actions">
         <button class="sound-control" aria-pressed="false" aria-label="Sound">
           <span class="sound-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -107,7 +107,7 @@ function markup() {
         ${headline('Your money,','in focus.')}
         <p>Track spending, set budgets, and save for what’s next.</p>
         <div class="end-actions">
-          <a class="film-cta" href="#overview">Try Svar</a>
+          <a class="film-cta" href="#overview">Try barminimium</a>
           <button class="replay-control" type="button">Back to top</button>
         </div>
       </section>
