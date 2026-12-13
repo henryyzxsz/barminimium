@@ -1,0 +1,13 @@
+{
+  "name": "meeple-budget-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test data.test.js",
+    "check": "node --check app.js && node --check data.js && node --check server.mjs && node --check film.js && node --check film-audio.js && node --check history.js && node --check build.mjs && node --check performance-data.js && node --check sample-history.js && node --check performance.js",
+    "build": "node build.mjs"
+  }
+}

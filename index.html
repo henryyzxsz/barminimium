@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f2f6f8">
+  <meta name="description" content="Svar is a calmer place for your money. Explore a working budgeting demo with simple spending plans, savings goals, and thoughtful check-ins.">
+  <title>Svar — Your money, in focus.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/objects.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="film.css">
+  <link rel="stylesheet" href="history.css">
+  <link rel="stylesheet" href="performance.css">
+</head>
+<body class="in-film">
+  <noscript>Svar needs JavaScript to play the intro and open the interactive budget.</noscript>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="svar-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.557 0.965"/><feFuncG type="table" tableValues="0.110 0.976"/><feFuncB type="table" tableValues="0.227 0.980"/></feComponentTransfer></filter></svg>
+  <div id="film" role="region" aria-label="Svar intro" tabindex="-1" hidden></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="./" aria-label="Svar home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M28 12.2c0-3.8-3-6.4-8-6.4s-8.6 2.8-8.6 6.2c0 7.6 16.6 4.4 16.6 11.6 0 3.6-3.2 6.6-8.2 6.6s-8.8-2.8-8.8-6.4" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></svg><span>svar<span class="brand-dot">.</span></span></a>
+    <div class="workspace-label">YOUR PERSONAL SPACE</div>
+    <nav id="navigation"></nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-note"><span class="note-spark">✳</span><p>Big dreams.<br>Small, everyday steps.</p><span>A little progress is still progress.</span></div>
+      <button class="nav-item" data-action="research"><span data-icon="book"></span><span>Behind the design</span><span class="external-arrow">↗</span></button>
+      <button class="nav-item" data-action="settings"><span data-icon="settings"></span><span>Preferences</span></button>
+      <div class="profile"><span class="avatar">J</span><div><strong>Jamie’s space</strong><span>Making room for more</span></div><span class="profile-flower">✳</span></div>
+    </div>
+  </aside>
+  <div class="mobile-scrim" data-action="close-nav"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left"><button class="icon-button menu-toggle" aria-label="Open navigation" data-action="toggle-nav"><span data-icon="menu"></span></button><span class="breadcrumb-icon" data-icon="grid"></span><span id="breadcrumb">Overview</span><span class="breadcrumb-divider">/</span><span class="topbar-muted">A fresh perspective</span></div>
+      <div class="topbar-right"><a href="./" class="film-link" title="Home · Replay intro"><span data-icon="home"></span>Home</a><button class="icon-button" data-action="help" aria-label="About this demo"><span data-icon="help"></span></button><span class="avatar small">J</span></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="footer"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V6a5 5 0 0 1 10 0v3M4 9h12v9H4z"/></svg>Demo data. Saved only in this browser.</span><span>Your money, your pace.<span class="footer-spark">✳</span></span></footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

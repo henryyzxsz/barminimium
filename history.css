@@ -1,0 +1,18 @@
+.month-replay,.month-player,.month-launch,.month-play,.month-close { display:flex; align-items:center }
+.month-replay { gap:18px; height:32px; margin:-4px 0 0 }
+.month-player[hidden],.month-open .month-launch,.month-open .card-kicker { display:none }
+.month-launch,.month-play,.month-close { padding:0; height:30px; border-radius:30px; color:#eff0f1; transition:background .25s,transform .3s var(--ease); justify-content:center; flex-shrink:0 }
+.month-launch,.month-play { background:#ffffff11; border:1px solid #ffffff40 }
+.month-launch { gap:5px; padding:0 12px 0 9px; font-size:12px; font-weight:580; letter-spacing:-.02em }
+.month-replay svg { width:14px;height:14px; fill:currentColor }
+.month-launch:hover,.month-play:hover,.month-close:hover { background:#ffffff24; transform:scale(1.04) }
+.month-player { gap:10px; flex:1; max-width:480px }
+.month-play,.month-close { width:30px }
+.month-date { font-size:13px; font-weight:600; line-height:1; min-width:45px; font-variant-numeric:tabular-nums }
+.month-scrubber { position:relative; min-width:100px; flex:1; height:30px; display:grid; align-items:center }
+.month-track { background:linear-gradient(to right,#bb2548 var(--through), #ffffff37 var(--through)); width:100%; border-radius:8px; height:5px }
+.month-track::before { content:''; position:absolute; left:var(--through); top:50%; transform:translate(-50%,-50%); width:11px; height:11px; background:#eff0f1; border-radius:100%; box-shadow:0 1px 5px #171819a3 }
+.month-scrubber input { position:absolute; inset:0; margin:0; padding:0; width:100%; cursor:pointer; opacity:0 }
+.month-scrubber:has(input:focus-visible) { outline:2px solid #c3c7cb; outline-offset:4px }
+.month-running .spending-fill { transition:width .32s var(--ease) }
+.month-running .ring-progress { transition:stroke-dashoffset .32s var(--ease) }

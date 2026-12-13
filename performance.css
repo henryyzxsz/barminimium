@@ -1,0 +1,233 @@
+/* A full-width chart with a single interactive series. */
+main[data-page="overview"] { padding-top:clamp(22px,3.7vh,38px) }
+main[data-page="overview"] .page-heading {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:22px;
+}
+main[data-page="overview"] .page-heading h1 {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font:700 clamp(25px,2.25vw,39px)/1.18 var(--font);
+  letter-spacing:-.055em;
+  color:#1f2122;
+}
+main[data-page="overview"] .heading-actions {margin:0;padding:0}
+main[data-page="overview"] .month-select select {font-size:13px}
+main[data-page="overview"] .heading-actions .button { font-size:13px; min-height:41px }
+main[data-page="overview"] .month-select {height:41px;border-radius:10px}
+main[data-page="overview"] .heading-actions .button {border-radius:10px}
+.perf-help { display:grid; place-items:center; padding:0; color:#828485; border-radius:50%; transition:color .18s,transform .18s }
+.perf-help:hover { color:#2e3133; transform:scale(1.12) }
+.perf-help svg { width:19px;height:19px }
+.performance {
+  --trend:#8b1b35;
+  --card-inset:clamp(22px,2.7vw,48px);
+  --axis:64px;
+  container-type:inline-size;
+  position:relative;
+  padding:clamp(22px,3.5vh,39px) var(--card-inset) 26px;
+  background:#ffffff;
+  border-radius:22px;
+  border:1px solid #e2e3e3;
+  box-shadow:0 5px 22px #1e1f2004;
+  color:#1e1f20;
+  margin-bottom:22px;
+  isolation:isolate;
+}
+.performance [hidden] {display:none!important}
+.perf-head,.perf-meta,.perf-meta strong,.perf-ranges,.perf-head .perf-ranges button {display:flex;align-items:center}
+.perf-head {justify-content:space-between; gap:16px}
+.perf-figures { min-width:0 }
+.perf-value {
+  font:630 clamp(46px,6.2cqw,88px)/1.06 var(--font);
+  letter-spacing:-.066em;
+  white-space:nowrap;
+  color:#1d1e1f;
+  font-variant-numeric:tabular-nums;
+}
+.perf-meta { gap:13px;line-height:1.5;margin-top:10px;font-size:14px;letter-spacing:-.02em;flex-wrap:wrap;row-gap:2px }
+.perf-meta strong {color:#414447;gap:6px;font-weight:650}
+.perf-meta time {color:#6a6c6e;font-weight:460;display:flex;gap:13px;align-items:center}
+.perf-meta time::before { content:'';width:3px;height:3px;border-radius:50%;background:#a7a8a9 }
+.perf-negative .perf-meta strong {color:#792035}
+.perf-negative .perf-meta svg {transform:scaleY(-1)}
+.perf-neutral .perf-meta strong {color:#6d6f71}
+.perf-neutral .perf-meta svg {display:none}
+.perf-value.long-number {font-size:clamp(27px,4.25cqw,55px)}
+.perf-ranges {
+  align-self:flex-start;
+  margin-top:5px;
+  flex-shrink:0;
+  position:relative;
+  padding:4px;
+  border-radius:14px;
+  background:#f4f5f5;
+  gap:0;
+  width:clamp(314px,36cqw,420px);
+}
+.perf-head .perf-ranges button {
+  position:relative;
+  flex:1;
+  justify-content:center;
+  font-size:13px;
+  font-weight:630;
+  color:#636566;
+  height:37px;
+  padding:0;
+  transition:color .18s,transform .26s var(--ease);
+  border-radius:10px;
+  letter-spacing:-.01em;
+}
+.perf-ranges button:hover {color:#212223;transform:translateY(-2px)}
+.perf-ranges button:active {transform:scale(.9)}
+.perf-ranges button[aria-pressed="true"] {color:#ffffff}
+.range-active {
+  position:absolute;
+  top:4px;
+  left:4px;
+  bottom:4px;
+  width:calc((100% - 8px) / 6);
+  border-radius:10px;
+  background:#8e1c3a;
+  box-shadow:0 2px 4px #1a1c1d17;
+  transition:transform .4s cubic-bezier(.18,.98,.27,1.09);
+}
+.perf-graph {
+  position:relative;
+  margin-top:clamp(12px,2.6vh,26px);
+  height:clamp(225px,min(34vh,33cqw),368px);
+  margin-bottom:33px;
+  font-size:12px;
+  color:#6e7071;
+  font-variant-numeric:tabular-nums;
+}
+.perf-scale,.perf-plot {position:absolute;inset:0 var(--axis) 0 0}
+.perf-scale span {
+  position:absolute;
+  left:calc(100% + 15px);
+  width:calc(var(--axis) - 6px);
+  height:1px;
+  display:flex;
+  align-items:center;
+  color:#787a7b;
+  justify-content:flex-end;
+}
+.perf-scale span::before {
+  content:'';
+  position:absolute;
+  right:calc(100% + 15px);
+  width:calc(100cqw - var(--axis));
+  height:1px;
+  background:repeating-linear-gradient(to right,#e3e4e5 0 4px,transparent 4px 9px);
+}
+.perf-scale .perf-zero::before {background:#d7d8d9}
+.perf-dates {position:absolute;inset:calc(100% + 13px) var(--axis) auto 0; height:18px}
+.perf-dates span { position:absolute;white-space:nowrap;transform:translateX(-50%);animation:tick-in .35s var(--ease) backwards }
+.perf-dates span:first-child {transform:none}
+.perf-dates span:last-child {transform:translateX(-100%)}
+@keyframes tick-in {from{opacity:0;translate:0 5px}}
+.perf-plot { color:var(--trend); transition:color .32s; touch-action:pan-y }
+.perf-plot[data-direction=down] {color:#141618}
+.perf-plot[data-direction=flat] {color:#828689}
+.perf-svg { display:block; position:absolute; width:100%;height:100%;overflow:visible }
+.perf-line { stroke-width:3.25; stroke-linecap:round;stroke-linejoin:round }
+.perf-plot input {
+  cursor:crosshair;
+  height:100%;
+  width:100%;
+  margin:0;
+  padding:0;
+  position:absolute;
+  inset:0;
+  z-index:4;
+  opacity:0;
+}
+.perf-plot:has(:focus-visible) {outline:2px solid #971e3a;outline-offset:8px;border-radius:3px}
+.perf-end,.perf-guide i {
+  position:absolute;
+  width:12px;
+  height:12px;
+  translate:-50% -50%;
+  border-radius:50%;
+  background:currentColor;
+  z-index:2;
+}
+.perf-end::after {
+  content:'';
+  position:absolute;
+  inset:-6px;
+  background:currentColor;
+  border-radius:50%;
+  opacity:.17;
+}
+.performance:not(.is-flowing) .perf-end { animation:perf-pop .52s cubic-bezier(.15,.95,.43,1.42) both }
+@keyframes perf-pop {0%{scale:.55}55%{scale:1.2}100%{scale:1}}
+.performance.is-inspecting .perf-end {opacity:.4}
+.perf-guide { position:absolute;inset:0 auto 0 0;border-left:1px dashed currentColor;pointer-events:none }
+.perf-guide i {width:15px;height:15px;border:2.5px solid white;box-shadow:0 0 0 5px #474b4e1a;animation:perf-pop .3s var(--ease) both}
+.perf-tip {
+  position:absolute;
+  pointer-events:none;
+  width:max-content;
+  min-width:169px;
+  max-width:min(235px,46cqw);
+  padding:14px 16px;
+  border-radius:14px;
+  color:#ffffff;
+  background:#212223;
+  box-shadow:0 8px 26px #15161724;
+  transform:translate(19px,-50%);
+  transform-origin:left center;
+  z-index:3;
+  animation:hint-in .23s cubic-bezier(.28,.92,.35,1.35) both;
+}
+.perf-tip.before {transform:translate(calc(-100% - 19px),-50%);transform-origin:right center}
+.perf-tip strong {display:block;font-size:14px;font-weight:620;margin-bottom:9px; overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.perf-tip>div {display:flex;gap:12px;justify-content:space-between;font-size:12px;line-height:1.7}
+.perf-tip span { color:#d4d7d9 }
+.perf-tip b {font-weight:580}
+@keyframes hint-in {from{ opacity:0;scale:.87 }}
+.perf-blank {position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:15px}
+@container (max-width:710px) {
+  .perf-head {flex-direction:column;align-items:flex-start;gap:18px}
+  .perf-head .perf-ranges {width:100%;margin:0}
+  .perf-meta {font-size:13px}
+  .perf-graph {height:clamp(196px,30vh,285px)}
+  .perf-value {font-size:clamp(35px,9cqw,56px)}
+}
+@container (max-width:445px) {
+  .perf-graph {--axis:49px;font-size:10px}
+  .perf-head .perf-ranges button {font-size:12px}
+  .perf-tip {min-width:131px;padding:10px}
+  .perf-value.long-number {font-size:7cqw}
+  .perf-tip>div {font-size:11px;gap:4px}
+}
+@media (max-width:960px){
+  .performance { --card-inset:22px }
+  main[data-page="overview"] .page-heading {margin-bottom:17px}
+  main[data-page="overview"] .heading-actions {gap:9px}
+}
+@media (max-width:1180px) {main[data-page="overview"] .page-heading {gap:15px}}
+@media (max-width:840px) {main[data-page="overview"] .heading-actions .button {font-size:12px}}
+/* Keep the monthly plan and replay immediately below the performance chart. */
+main[data-page="overview"] .spending-hero-top { padding:23px 30px 12px;gap:16px }
+main[data-page="overview"] .spending-headline {margin-top:9px}
+main[data-page="overview"] .spending-percentage { font-size:clamp(49px,4.3vw,72px); font-weight:600 }
+main[data-page="overview"] .spending-headline h2 { font-size:clamp(17px,1.45vw,24px) }
+main[data-page="overview"] .spending-amounts {margin-top:6px}
+main[data-page="overview"] .spending-headline p {display:none}
+main[data-page="overview"] .spending-headline > div {padding-top:4px}
+main[data-page="overview"] .spending-hero .budget-art {width:145px;height:120px;margin-right:3%}
+main[data-page="overview"] .spending-meter {padding:4px 30px 18px}
+main[data-page="overview"] .spending-meter-labels {margin-bottom:8px}
+main[data-page="overview"] .spending-hero-footer {padding:16px 30px 19px}
+main[data-page="overview"] .spending-hero-footer strong {margin-top:3px}
+@media (max-width:930px){
+  main[data-page="overview"] .spending-hero .budget-art {display:none}
+  main[data-page="overview"] .spending-hero-top {padding:22px}
+  main[data-page="overview"] .spending-meter,main[data-page="overview"] .spending-hero-footer {padding-left:22px;padding-right:22px}
+}
