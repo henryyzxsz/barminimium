@@ -37,6 +37,15 @@ function markup() {
     <div class="film-pin">
     <header class="film-header">
       <a class="film-logo" href="./" aria-label="barminimium, back to top">${document.querySelector('.brand').innerHTML}</a>
+      <nav class="film-nav" aria-label="Pages">
+        ${[
+          ['#intro','Intro','<path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/>',true],
+          ['#overview','Overview','<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',false],
+          ['#budget','Budget','<path d="M20 8V5H6a3 3 0 0 0 0 6h15v9H6a3 3 0 0 1-3-3V8"/><path d="M21 11h-6v5h6"/><path d="M17 13.5h.1"/>',false],
+          ['#activity','Activity','<path d="M4 7h16M4 12h11M4 17h7"/><path d="m17 15 3 3-3 3m3-3h-7"/>',false],
+          ['#goals','Goals','<path d="M5 21V4m0 0c5-5 9 5 14 0v10c-5 5-9-5-14 0"/>',false],
+        ].map(([href,label,shape,current])=>`<a href="${href}"${current?' aria-current="page"':''}><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg><span>${label}</span></a>`).join('')}
+      </nav>
       <div class="film-actions">
         <button class="sound-control" aria-pressed="false" aria-label="Sound">
           <span class="sound-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>

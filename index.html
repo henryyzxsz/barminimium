@@ -35,7 +35,14 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-left"><button class="icon-button menu-toggle" aria-label="Open navigation" data-action="toggle-nav"><span data-icon="menu"></span></button><span class="breadcrumb-icon" data-icon="grid"></span><span id="breadcrumb">Overview</span><span class="breadcrumb-divider">/</span><span class="topbar-muted">A fresh perspective</span></div>
-      <div class="topbar-right"><a href="./" class="film-link" title="Home · Replay intro"><span data-icon="home"></span>Home</a><button class="icon-button" data-action="help" aria-label="About this demo"><span data-icon="help"></span></button><span class="avatar small">J</span></div>
+      <nav class="page-nav" aria-label="Pages">
+        <a href="#intro" data-nav="intro"><span data-icon="home"></span><span>Intro</span></a>
+        <a href="#overview" data-nav="overview"><span data-icon="grid"></span><span>Overview</span></a>
+        <a href="#budget" data-nav="budget"><span data-icon="wallet"></span><span>Budget</span></a>
+        <a href="#activity" data-nav="activity"><span data-icon="activity"></span><span>Activity</span></a>
+        <a href="#goals" data-nav="goals"><span data-icon="flag"></span><span>Goals</span></a>
+      </nav>
+      <div class="topbar-right"><button class="icon-button" data-action="help" aria-label="About this demo"><span data-icon="help"></span></button><span class="avatar small">J</span></div>
     </header>
     <main id="main" tabindex="-1"></main>
     <footer class="footer"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V6a5 5 0 0 1 10 0v3M4 9h12v9H4z"/></svg>Demo data. Saved only in this browser.</span><span>Your money, your pace.<span class="footer-spark">✳</span></span></footer>

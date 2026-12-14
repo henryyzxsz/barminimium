@@ -69,7 +69,24 @@ body.in-film { overflow:visible; background:#f4f7f8 }
 .film-logo svg, .brand svg { color:var(--accent,#8e1c37); width:1.05em; height:1.05em; transition:transform .46s var(--ease) }
 :is(.film-logo,.brand):hover svg { transform:rotate(-13deg) scale(1.12) }
 .film-logo .brand-dot { color:var(--accent) }
+.film-nav { display:flex; align-items:center; gap:2px }
+.film-nav a {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  min-width:58px; padding:6px 8px; border-radius:12px;
+  color:#5c656c; font-size:10px; font-weight:680; letter-spacing:.01em; line-height:1;
+}
+.film-nav a svg { width:18px; height:18px }
+.film-nav a:hover, .film-nav a[aria-current="page"] { color:#8e1c3a; background:#f6eaee }
 .film-actions { gap:clamp(19px,2.5vw,44px) }
+@media (max-width:980px) {
+  .film-nav {
+    position:fixed; left:50%; bottom:16px; transform:translateX(-50%);
+    z-index:8; gap:0; padding:6px;
+    background:#f7fafbf2; border:1px solid #e4e8ea; border-radius:18px;
+    box-shadow:0 10px 30px #14161814;
+  }
+  .film-scroll-hint { bottom:84px }
+}
 .film-cta, .sound-control, .replay-control {
   font-size:clamp(14px,1.1vw,18px);
   line-height:1;

@@ -161,8 +161,10 @@ function render(chartDelay=0) {
   const previousProgress = captureBudgetVisuals();
   const s=summarize(state,selectedMonth);
   const names={overview:'Overview',budget:'My budget',activity:'Activity',goals:'Goals'};
+  const pages=[['intro','Intro','home'],['overview','Overview','grid'],['budget','My budget','wallet'],['activity','Activity','activity'],['goals','Goals','flag']];
   $('#breadcrumb').textContent=names[currentPage];
-  $('#navigation').innerHTML=Object.entries(names).map(([id,label])=>`<a class="nav-item ${currentPage===id?'active':''}" href="#${id}" ${currentPage===id?'aria-current="page"':''}>${icon({overview:'grid',budget:'wallet',activity:'activity',goals:'flag'}[id])}<span>${label}</span>${id==='goals'?`<span class="nav-count">${state.goals.length}</span>`:''}</a>`).join('');
+  $('#navigation').innerHTML=pages.map(([id,label,glyph])=>`<a class="nav-item ${currentPage===id?'active':''}" href="#${id}" ${currentPage===id?'aria-current="page"':''}>${icon(glyph)}<span>${label}</span>${id==='goals'?`<span class="nav-count">${state.goals.length}</span>`:''}</a>`).join('');
+  markNav(currentPage);
   $('#main').dataset.page=currentPage;
   $('#main').innerHTML=currentPage==='overview'?renderOverview(s):currentPage==='budget'?renderBudget(s):currentPage==='goals'?renderGoals(s):`${header('Your activity.','A coffee, a grocery run, a good night out. It all belongs here.')}${activitySection(s,true)}`;
   if(currentPage==='overview'){
@@ -417,6 +419,14 @@ function updateActivityResults(){
 }
 modal.addEventListener('click',event=>{if(event.target===modal){const rect=modal.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeModal();}});
 
+function markNav(id){
+  document.querySelectorAll('.page-nav a').forEach(a=>{
+    const on=a.dataset.nav===id;
+    a.classList.toggle('active',on);
+    if(on) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+}
 function routePage(initial=false) {
   const route=location.hash.slice(1);
   if(route==='main'&&!initial&&!clearFilm){ $('#main').focus();return; }
@@ -434,6 +444,7 @@ function routePage(initial=false) {
     $('#main').replaceChildren();
     document.body.classList.add('in-film');
     document.title='barminimium — Your money, in focus.';
+    markNav('intro');
     film.hidden=false;
     film.inert=false;
     film.getAnimations().forEach(a=>a.cancel());

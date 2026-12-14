@@ -37,3 +37,12 @@ dialog{border:1px solid #e0e1e2;border-radius:17px;padding:0;background:#fdfdfd;
 /* Secondary information stays legible without competing with the amounts. */
 .workspace-label,.sidebar-note>span:last-child,.profile div>span,.topbar-muted,.demo-badge,.eyebrow,.page-heading p,.section-heading p,.filter-hint,.footer,.end-note,.transaction-name>span,.transaction-row time,.category-amount>span,.category-meta,.category-meta>span:first-child,.goal-card p,.goal-amount,.all-goals-link,.section-subtext,.upcoming-item>div span,.upcoming-note,.card-kicker,.balance-top p,.balance-stats>div>span,.checkin-foot,.checkin-card>p,.small-badge,.form-hint,.modal-header p,.modal-header .card-kicker,.modal-footer>span,.optional,.about-copy,.about-footer,.settings-row p,.reset-panel>p,.research-intro,.research-list p,.research-limit,.checkin-centered>p,.checkin-recap>div,.detail-summary,.detail-list dt,.soft-note p,.new-goal-card p{color:#6d6f70}
 .filter-chip{color:#686b6d}.category-meta .above{color:#792035!important}.category-amount{color:#717375}.goal-amount strong{color:#4e5154}.goal-percent{color:#676b6f}.goal-add,.all-goals-link{color:#5d6164}.bill-date,.upcoming-item>strong,.upcoming-item>div strong{color:#64686b}.bill-date small{color:#6d7072}.checkin-card>p,.checkin-foot,.small-badge{color:#565c61}.balance-top p,.balance-stats>div>span,.balance-card .card-kicker{color:#676a6c}.transaction-name>span,.transaction-row time,.category-meta{font-size:9px}.category-card h3{font-size:11px}.category-amount>span{font-size:10px}.goal-card p{font-size:10px}.checkin-card>p{font-size:11px}.section-heading p,.page-heading p{font-size:11px}.filter-chip{font-size:10px}.toast:not(.visible){visibility:hidden}.toast.visible{visibility:visible}#main:focus{outline:none}
+.page-nav{display:flex;align-items:center;gap:2px}
+.page-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;padding:6px 8px;border-radius:12px;color:#5c656c;font-size:10px;font-weight:680;line-height:1}
+.page-nav a .icon{width:18px;height:18px}
+.page-nav a:hover,.page-nav a.active,.page-nav a[aria-current=page]{color:#8e1c3a;background:#f6eaee}
+@media(max-width:700px){
+  .page-nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:space-around;padding:6px 4px;background:#f7fafbf2;border:1px solid #e4e8ea;border-radius:18px;box-shadow:0 10px 30px #14161814}
+  .page-nav a{min-width:0;flex:1}
+  .app-shell{padding-bottom:78px}
+}
